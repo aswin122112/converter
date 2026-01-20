@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Simple File Converter</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+.container {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  width: 350px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+input, select, button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+}
+button {
+  background: #007bff;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+button:hover {
+  background: #0056b3;
+}
+#status {
+  margin-top: 15px;
+  color: green;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>File Converter</h2>
+  <input type="file" id="fileInput">
+  <select id="format">
+    <option>PDF</option>
+    <option>DOCX</option>
+    <option>JPG</option>
+    <option>MP3</option>
+    <option>MP4</option>
+  </select>
+  <button onclick="convert()">Convert</button>
+  <p id="status"></p>
+</div>
+
+<script>
+function convert() {
+  const file = document.getElementById("fileInput").files[0];
+  if (!file) {
+    alert("Please select a file");
+    return;
+  }
+  document.getElementById("status").innerText =
+    "Conversion complete (demo). Download will start.";
+    
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  link.download = "converted_" + file.name;
+  link.click();
+}
+</script>
+
+</body>
+</html>
